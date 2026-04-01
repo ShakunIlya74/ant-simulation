@@ -1,0 +1,69 @@
+[world]
+width = 40
+height = 40
+nest_radius = 2
+food_patch_count = 3
+food_patch_radius = 2
+food_patch_amount = 60.0
+food_regeneration = 0.2
+
+[colony]
+initial_workers = 30
+initial_food_store = 45.0
+queen_present = false
+worker_reproduction_mode = "edge_case"
+egg_laying_rate = 0.0
+egg_food_cost = 0.2
+egg_half_saturation = 25.0
+egg_duration = 20
+larva_duration = 25
+pupa_duration = 20
+egg_mortality = 0.03
+larva_mortality = 0.08
+pupa_mortality = 0.04
+nursing_food_cost = 0.15
+nursing_effectiveness = 0.6
+worker_max_age = 500
+worker_base_mortality = 0.002
+starvation_collapse_ticks = 30
+
+[workers]
+initial_energy = 18.0
+max_energy = 30.0
+metabolic_cost = 0.45
+rest_gain = 0.35
+eat_gain = 6.0
+food_pickup_amount = 1.0
+role_bias_sigma = 0.12
+low_energy_threshold = 9.0
+reproduction_energy_threshold = 24.0
+reproduction_food_threshold = 32.0
+reproduction_cost = 8.0
+reproduction_egg_yield = 1
+
+[communication]
+comm_eff = 0.8
+trail_deposit = 3.0
+trail_evaporation = 0.04
+trail_evaporation_penalty = 0.18
+trail_diffusion = 0.12
+trail_noise = 0.4
+recruitment_deposit = 4.5
+recruitment_evaporation = 0.2
+recruitment_diffusion = 0.04
+recruitment_radius = 2
+
+[decision]
+colony_priority = 0.65
+decision_noise = 0.2
+food_store_target = 55.0
+brood_priority_weight = 0.7
+energy_emergency_bias = 1.4
+
+[experiment]
+seed = 11
+max_steps = 400
+record_step_metrics = true
+runs_per_combo = 3
+sweep_comm_eff = [0.8, 0.5, 0.2]
+sweep_colony_priority = [0.75, 0.5, 0.25]

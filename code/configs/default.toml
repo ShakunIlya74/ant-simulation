@@ -1,0 +1,135 @@
+# Default scenario used for normal runs, visualization, and batches.
+# If a sweep_* array is present, its first value is also used as the active
+# base value for run/batch/viz so the TOML stays literal across modes.
+
+[world]
+# Grid width in cells.
+width = 50
+# Grid height in cells.
+height = 50
+# Radius of the nest area around the center.
+nest_radius = 2
+# Number of food patches spawned in the world.
+food_patch_count = 3
+# Radius of each food patch.
+food_patch_radius = 2
+# Starting food units per patch.
+food_patch_amount = 60.0
+# Food units regenerated per patch cell per step.
+food_regeneration = 0.2
+
+[colony]
+# Number of workers present at step 0.
+initial_workers = 5
+# Shared colony food reserve at step 0.
+initial_food_store = 45.0
+# Whether the colony has a queen laying eggs.
+queen_present = true
+# Worker reproduction mode: "off" or "edge_case".
+worker_reproduction_mode = "edge_case"
+# Maximum queen egg-laying pressure before food limitation.
+egg_laying_rate = 2.4
+# Food cost paid by the colony per egg laid.
+egg_food_cost = 0.2
+# Food-store half-saturation for egg laying; larger means slower response to food.
+egg_half_saturation = 25.0
+# Steps spent in the egg stage.
+egg_duration = 20
+# Steps spent in the larva stage.
+larva_duration = 25
+# Steps spent in the pupa stage before emergence.
+pupa_duration = 20
+# Per-step mortality probability for eggs.
+egg_mortality = 0.03
+# Per-step mortality probability for larvae.
+larva_mortality = 0.08
+# Per-step mortality probability for pupae.
+pupa_mortality = 0.04
+# Food spent when workers nurse brood.
+nursing_food_cost = 0.15
+# How strongly nursing improves brood progression/survival.
+nursing_effectiveness = 0.6
+# Maximum worker age in steps before age pressure dominates.
+worker_max_age = 500
+# Baseline per-step worker death probability.
+worker_base_mortality = 0.002
+# Consecutive starvation steps before colony collapse.
+starvation_collapse_ticks = 30
+
+[workers]
+# Worker energy at initialization.
+initial_energy = 18.0
+# Maximum worker energy reserve.
+max_energy = 30.0
+# Energy spent each step.
+metabolic_cost = 0.45
+# Energy recovered by resting.
+rest_gain = 0.35
+# Energy recovered when eating from the colony store.
+eat_gain = 6.0
+# Food amount a worker can collect in one pickup action.
+food_pickup_amount = 1.0
+# Standard deviation of worker-specific task bias.
+role_bias_sigma = 0.12
+# Energy threshold below which self-maintenance becomes urgent.
+low_energy_threshold = 9.0
+# Minimum energy required for worker reproduction in edge-case mode.
+reproduction_energy_threshold = 24.0
+# Minimum colony food required for worker reproduction in edge-case mode.
+reproduction_food_threshold = 35.0
+# Energy cost of worker reproduction.
+reproduction_cost = 8.0
+# Eggs produced by one worker reproduction event.
+reproduction_egg_yield = 1
+
+[communication]
+# Active communication efficiency used by run/batch/viz.
+# When sweep_comm_eff is present below, its first value overrides this in all modes.
+comm_eff = 0.85
+# Trail deposited per successful return-food step.
+trail_deposit = 3.5
+# Sticky trail: low evaporation keeps narrow paths persistent.
+trail_evaporation = 0.01
+# Extra evaporation added when communication quality drops.
+trail_evaporation_penalty = 0.04
+# Sticky trail: low diffusion keeps paths thin instead of blurring widely.
+trail_diffusion = 0.015
+# Sensor noise scaling when communication quality degrades.
+trail_noise = 0.25
+# Recruitment signal deposited when food is found or advertised at the nest.
+recruitment_deposit = 6.0
+# Diffuse recruitment should fade quickly after broadcast.
+recruitment_evaporation = 0.45
+# Diffuse recruitment should spread broadly through nearby space.
+recruitment_diffusion = 0.22
+# Broadcast radius for recruitment around the emitting worker.
+recruitment_radius = 4
+
+[decision]
+# Active colony-over-self priority used by run/batch/viz.
+# When sweep_colony_priority is present below, its first value overrides this in all modes.
+colony_priority = 0.72
+# Randomness added to action utilities.
+decision_noise = 0.2
+# Desired colony food reserve used in utility scoring.
+food_store_target = 60.0
+# Weight of brood demand in colony-task utility.
+brood_priority_weight = 0.7
+# Extra bias toward eat/rest when energy is low.
+energy_emergency_bias = 1.4
+
+[experiment]
+# Base random seed; repeated runs increment from here.
+seed = 7
+# Hard cap on simulation length in steps.
+max_steps = 500
+# Whether each single run writes per-step CSV metrics.
+record_step_metrics = true
+# Repeated runs per parameter combination during sweep mode.
+runs_per_combo = 50
+# Communication-efficiency values explored by sweep mode.
+# The first value is also the active base comm_eff in other modes.
+sweep_comm_eff = [1,]
+# Colony-priority values explored by sweep mode.
+# The first value is also the active base colony_priority in other modes.
+sweep_colony_priority = [1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.6, 0.5]

@@ -1,0 +1,13 @@
+name: ant-agents
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - networkx
+  - numpy
+  - pandas
+  - pytest
+  - pip:
+      - mesa[viz]==3.5.0
+      - starlette<1.0
